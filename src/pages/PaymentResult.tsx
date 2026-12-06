@@ -108,11 +108,6 @@ export function PaymentResult({ kind }: { kind: ResultKind }) {
           {title}
         </h1>
 
-        {kind === 'exito' && (
-          <p>
-            Simulación de Mercado Pago en modo <strong>prueba</strong>. No se cobró plata real.
-          </p>
-        )}
         {kind === 'pendiente' && (
           <p className="muted">Mercado Pago dejó el pago en pendiente. Podés revisar más tarde en tu cuenta.</p>
         )}
