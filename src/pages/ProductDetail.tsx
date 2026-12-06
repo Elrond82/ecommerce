@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { CartAddedModal } from '@/components/CartAddedModal'
 import { LoginRequiredModal } from '@/components/LoginRequiredModal'
 import { formatPrice } from '@/lib/format'
 import { publicImageUrl, supabase } from '@/lib/supabase'
@@ -14,7 +15,9 @@ export function ProductDetail() {
   const [product, setProduct] = useState<Product | null>(null)
   const [quantity, setQuantity] = useState(1)
   const [imageIndex, setImageIndex] = useState(0)
-  const [added, setAdded] = useState(false)
+  const [added, setAdded] = useState<{ name: string; quantity: number; totalCents: number } | null>(
+    null,
+  )
   const [loginOpen, setLoginOpen] = useState(false)
 
   useEffect(() => {
@@ -114,7 +117,11 @@ export function ProductDetail() {
                 return
               }
               addItem(product, quantity)
-              setAdded(true)
+              setAdded({
+                name: product.name,
+                quantity,
+                totalCents: product.price_cents * quantity,
+              })
             }}
           >
             Agregar al carrito
@@ -123,9 +130,15 @@ export function ProductDetail() {
             Ir al carrito
           </Link>
         </div>
-        {added && <p className="success">Listo, quedó en el carrito.</p>}
       </div>
 
+      <CartAddedModal
+        open={added !== null}
+        productName={added?.name ?? ''}
+        quantity={added?.quantity ?? 1}
+        totalCents={added?.totalCents ?? 0}
+        onClose={() => setAdded(null)}
+      />
       <LoginRequiredModal
         open={loginOpen}
         onClose={() => setLoginOpen(false)}
