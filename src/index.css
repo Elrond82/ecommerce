@@ -554,6 +554,25 @@ textarea {
   cursor: pointer;
 }
 
+.cart-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.cart-remove {
+  height: 2rem;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .summary-row {
   display: flex;
   justify-content: space-between;

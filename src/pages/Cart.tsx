@@ -40,26 +40,23 @@ export function Cart() {
               <div>
                 <strong>{item.product.name}</strong>
                 <div className="muted">{formatPrice(item.product.price_cents)}</div>
-                <div className="qty" style={{ marginTop: '0.5rem' }}>
-                  <button
-                    type="button"
-                    onClick={() => setQuantity(item.product.id, item.quantity - 1)}
-                  >
-                    −
-                  </button>
-                  <span>{item.quantity}</span>
-                  <button
-                    type="button"
-                    onClick={() => setQuantity(item.product.id, item.quantity + 1)}
-                  >
-                    +
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-ghost"
-                    style={{ marginLeft: '0.4rem', padding: '0.35rem 0.7rem' }}
-                    onClick={() => removeItem(item.product.id)}
-                  >
+                <div className="cart-actions">
+                  <div className="qty">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity(item.product.id, item.quantity - 1)}
+                    >
+                      −
+                    </button>
+                    <span>{item.quantity}</span>
+                    <button
+                      type="button"
+                      onClick={() => setQuantity(item.product.id, item.quantity + 1)}
+                    >
+                      +
+                    </button>
+                  </div>
+                  <button type="button" className="cart-remove" onClick={() => removeItem(item.product.id)}>
                     Quitar
                   </button>
                 </div>
