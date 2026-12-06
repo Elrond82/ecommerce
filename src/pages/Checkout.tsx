@@ -280,10 +280,6 @@ export function Checkout() {
           <span>Total</span>
           <span>{formatPrice(total)}</span>
         </div>
-        <p className="muted">
-          Tarjeta: <strong>5031 7557 3453 0604</strong> · Titular <strong>APRO</strong> · Venc.{' '}
-          <strong>11/30</strong> · CVV <strong>123</strong> · DNI <strong>12345678</strong>
-        </p>
         <div className="checkout-back">
           <Link className="btn btn-primary" to="/carrito">
             Volver al carrito

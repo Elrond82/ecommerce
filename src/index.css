@@ -438,6 +438,7 @@ a.btn.btn-primary {
 .form-grid {
   display: grid;
   gap: 0.9rem;
+  align-content: start;
 }
 
 .form-grid.two {
@@ -447,6 +448,7 @@ a.btn.btn-primary {
 label {
   display: grid;
   gap: 0.35rem;
+  align-content: start;
   font-size: 0.92rem;
   color: var(--ink-soft);
 }
@@ -508,6 +510,7 @@ textarea {
 .cart-layout,
 .checkout-layout {
   grid-template-columns: 1.5fr 0.9fr;
+  align-items: start;
 }
 
 .detail-layout {
@@ -613,6 +616,48 @@ textarea {
   border-bottom: 1px solid var(--line);
   vertical-align: top;
   font-size: 0.95rem;
+}
+
+.table .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table tr.is-selected td {
+  background: #fff7ed;
+}
+
+.table .btn {
+  width: fit-content;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.sale-day {
+  display: grid;
+  gap: 0.35rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid var(--line);
+}
+
+.sale-day-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.sale-order {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem 0 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sale-order-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .muted {

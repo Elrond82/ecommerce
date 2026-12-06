@@ -15,6 +15,7 @@ import { AdminHome } from '@/pages/admin/AdminHome'
 import { AdminProducts } from '@/pages/admin/AdminProducts'
 import { AdminCategories } from '@/pages/admin/AdminCategories'
 import { AdminShipping } from '@/pages/admin/AdminShipping'
+import { AdminSalesMonth } from '@/pages/admin/AdminSalesMonth'
 
 export default function App() {
   return (
@@ -38,6 +39,7 @@ export default function App() {
                 <Route path="productos" element={<AdminProducts />} />
                 <Route path="categorias" element={<AdminCategories />} />
                 <Route path="envios" element={<AdminShipping />} />
+                <Route path="ventas/:month" element={<AdminSalesMonth />} />
               </Route>
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>

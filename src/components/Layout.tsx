@@ -29,6 +29,9 @@ export function Layout() {
             NODO<span>.</span>
           </NavLink>
           <nav className="nav-links">
+            <NavLink to="/" end>
+              Inicio
+            </NavLink>
             <NavLink to="/tienda">Tienda</NavLink>
             {user ? (
               <>
