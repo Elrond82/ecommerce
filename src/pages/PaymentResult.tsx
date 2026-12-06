@@ -71,6 +71,7 @@ export function PaymentResult({ kind }: { kind: ResultKind }) {
           payload.seller_receipt
         ) {
           const mail = await sendPurchaseReceipts({
+            orderId: payload.order_id,
             buyerSubject:
               payload.buyer_subject ??
               `NODO — Realizaste una compra por ${formatPrice(payload.total_cents ?? 0)}`,
