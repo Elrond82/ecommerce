@@ -21,7 +21,7 @@ type ConfirmPayload = {
 }
 
 export function PaymentResult({ kind }: { kind: ResultKind }) {
-  const { session } = useAuth()
+  const { session, loading: authLoading } = useAuth()
   const [params] = useSearchParams()
   const [loading, setLoading] = useState(true)
   const [info, setInfo] = useState<ConfirmPayload | null>(null)
@@ -39,12 +39,16 @@ export function PaymentResult({ kind }: { kind: ResultKind }) {
   }, [kind])
 
   useEffect(() => {
+    if (authLoading) return
+
     async function confirm() {
       if (!session?.access_token) {
         setLoading(false)
         setError('Tenés que estar logueado para ver el resultado del pago.')
         return
       }
+
+      setError(null)
 
       try {
         const { data, error: fnError } = await supabase.functions.invoke('confirm-mp-payment', {
@@ -84,9 +88,7 @@ export function PaymentResult({ kind }: { kind: ResultKind }) {
           } else if (mail.buyer.ok && mail.seller.ok) {
             setMailNote('Comprobantes enviados a xyairx1@gmail.com (compra + venta).')
           } else {
-            setMailNote(
-              `No se pudo enviar el mail (${mail.buyer.message}). El comprobante igual quedó en Cuenta.`,
-            )
+            setMailNote('El mail no salió. El comprobante quedó en esta página y en Cuenta.')
           }
         }
       } catch (err) {
@@ -97,7 +99,7 @@ export function PaymentResult({ kind }: { kind: ResultKind }) {
     }
 
     void confirm()
-  }, [session?.access_token, orderId, paymentId, mpStatus, kind])
+  }, [authLoading, session?.access_token, orderId, paymentId, mpStatus, kind])
 
   return (
     <div className="page shell">
@@ -120,7 +122,11 @@ export function PaymentResult({ kind }: { kind: ResultKind }) {
 
         {loading && <p className="muted">Confirmando con Mercado Pago…</p>}
         {error && <p className="error">{error}</p>}
-        {mailNote && <p className={mailNote.includes('Activate') ? 'error' : 'success'}>{mailNote}</p>}
+        {mailNote && (
+          <p className={mailNote.startsWith('El mail no salió') || mailNote.includes('Activate') ? 'muted' : 'success'}>
+            {mailNote}
+          </p>
+        )}
 
         {info && !loading && (
           <div className="stack">
