@@ -46,7 +46,6 @@ export function Home() {
         <div className="section-head">
           <div>
             <h2>Recién llegados</h2>
-            <p>Productos de ejemplo para empezar a toquetear la maqueta.</p>
           </div>
           <Link className="btn btn-ghost" to="/tienda">
             Ver todos

@@ -28,11 +28,7 @@ export function ProductCarousel({ products }: { products: Product[] }) {
 
   return (
     <section className="section shell">
-      <div className="section-head">
-        <div>
-          <h2>En rotación</h2>
-          <p>Un paseo automático por el catálogo.</p>
-        </div>
+      <div className="section-head carousel-head">
         <div className="carousel-controls">
           <button type="button" className="carousel-nav" onClick={() => go(-1)} aria-label="Anterior">
             <ChevronLeft size={18} />

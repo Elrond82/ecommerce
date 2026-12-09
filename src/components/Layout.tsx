@@ -66,7 +66,7 @@ export function Layout() {
         <Outlet />
       </main>
       <footer className="footer">
-        <div className="shell">NODO — maqueta de e-commerce. Seguimos armando juntos.</div>
+        <div className="shell">NODO</div>
       </footer>
     </>
   )
