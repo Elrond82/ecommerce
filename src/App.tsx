@@ -9,6 +9,7 @@ import { Cart } from '@/pages/Cart'
 import { Checkout } from '@/pages/Checkout'
 import { Auth } from '@/pages/Auth'
 import { Account } from '@/pages/Account'
+import { AccountReceipts } from '@/pages/AccountReceipts'
 import { PaymentResult } from '@/pages/PaymentResult'
 import { AdminLayout } from '@/pages/admin/AdminLayout'
 import { AdminHome } from '@/pages/admin/AdminHome'
@@ -31,6 +32,8 @@ export default function App() {
               <Route path="checkout" element={<Checkout />} />
               <Route path="auth" element={<Auth />} />
               <Route path="cuenta" element={<Account />} />
+              <Route path="cuenta/comprobantes" element={<AccountReceipts />} />
+              <Route path="cuenta/comprobantes/:receiptId" element={<AccountReceipts />} />
               <Route path="pago/exito" element={<PaymentResult kind="exito" />} />
               <Route path="pago/error" element={<PaymentResult kind="error" />} />
               <Route path="pago/pendiente" element={<PaymentResult kind="pendiente" />} />
